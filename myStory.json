@@ -1,58 +1,150 @@
 {
-    "Title": "Campus Life on the West Side",
-    "Credits": "Created by Adam Smith (amsmith@ucsc.edu).",
-    "InitialLocation": "Kresge",
+    "Title": "Fetch Quest for a Cat",
+    "Credits": "Created by Charlotte Boren (caboren@ucsc.edu) based on Adam Smith's framework.",
+    "InitialLocation": "City Street",
     "Locations": {
-        "Kresge": {
-            "Body": "This is Kresge College, lots of nice trees.",
+        "City Street": {
+            "Body": "You're in the bustling city. You can play your guitar for passerby to get spare change.",
+            "Mechanic": ["Play guitar"],
             "Choices": [
                 {
-                    "Text": "South",
-                    "Target": "Porter"
-                }
-            ]
-        },
-        "Porter": {
-            "Body": "This is Porter College, the trees are nice here too.",
-            "Choices": [
-                {
-                    "Text": "North",
-                    "Target": "Kresge"
+                    "Text": "Bass Pro Shops",
+                    "Target": "Bass Pro Shops"
                 },
                 {
-                    "Text": "South",
-                    "Target": "Rachel Carson"
-                }
-            ]
-        },
-        "Rachel Carson": {
-            "Body": "Rachel Carson College, more sun and fewer trees.",
-            "Choices": [
-                {
-                    "Text": "North",
-                    "Target": "Porter"
+                    "Text": "Coffee shop",
+                    "Target": "Coffee Shop"
                 },
                 {
-                    "Text": "South",
-                    "Target": "Oakes"
-                }
-            ]
-        },
-        "Oakes": {
-            "Body": "Oakes College, even the buildings have tree bark on them.",
-            "Choices": [
-                {
-                    "Text": "North",
-                    "Target": "Rachel Carson"
+                    "Text": "City outskirts",
+                    "Target": "City Outskirts"
                 },
                 {
-                    "Text": "South",
-                    "Target": "Beyond"
+                    "Text": "Dark alleyways",
+                    "Target": "Dark Alley 1"
                 }
             ]
         },
-        "Beyond": {
-            "Body": "Grass, don't forget to check for ticks!"
+        "Bass Pro Shops": {
+            "Body": "This place sells gear for fishing, camping, and other outdoor activities.",
+            "Mechanic": ["Purchase lantern", "Purchase fishing rod"], 
+            "Choices": [
+                {
+                    "Text": "Back to the city street",
+                    "Target": "City Street"
+                }
+            ]
+        },
+        "Coffee Shop": {
+            "Body": "The coffee shop is very crowded at this hour. There's a small stage here.",
+            "Mechanic": ["Purchase coffee", "Perform guitar"], 
+            "Choices": [
+                {
+                    "Text": "Back to the city street",
+                    "Target": "City Street"
+                }
+            ]
+        },
+        "City Outskirts": {
+            "Body": "You're in the city outskirts. Faint meows are occasionally heard from the field.",
+            "Mechanic": [],
+            "Choices": [
+                {
+                    "Text": "Back to the city street",
+                    "Target": "City Street"
+                },
+                {
+                    "Text": "Field",
+                    "Target": "Field"
+                },
+                {
+                    "Text": "Pier",
+                    "Target": "Pier"
+                }
+            ]
+        },
+        "Field": {
+            "Body": "A small white cat is hiding in the tall grass.",
+            "Mechanic": ["Beckon"],
+            "Choices": [
+                {
+                    "Text": "Back to the city outskirts",
+                    "Target": "City Outskirts"
+                }
+            ]
+        },
+
+        "Pier": {
+            "Body": "You used the key to open the gate and enter the pier. With a fishing rod, you can catch fish here.",
+            "Mechanic": ["Go fishing"],
+            "Lock": "Key",
+            "Choices": [
+                {
+                    "Text": "Back to the city outskirts",
+                    "Target": "City Outskirts"
+                }
+            ]
+
+        },
+        "Dark Alley 1": {
+            "Body": "It's easy to get lost in these winding city alleyways. Proceeding left or right will bring you deeper into the alleys. It would be a good idea to bring a lantern to see objects hidden in darkness.",
+            "Mechanic": ["Message"],
+            "Choices": [
+                {
+                    "Text": "Retreat to the city streets",
+                    "Target": "City Street"
+                },
+                {
+                    "Text": "Go left",
+                    "Target": ["Dark Alley 2", "Dark Alley 3", "Dark Alley 4"]
+                },
+                {
+                    "Text": "Go right",
+                    "Target": ["Dark Alley 2", "Dark Alley 3", "Dark Alley 4"]
+                }
+            ]
+        },
+        "Dark Alley 2": {
+            "Body": "Several open dumpsters are overflowing with trashbags.",
+            "Mechanic": ["Message"],
+            "Choices": [
+                {
+                    "Text": "Go left",
+                    "Target": ["Dark Alley 1", "Dark Alley 3", "Dark Alley 4"]
+                },
+                {
+                    "Text": "Go right",
+                    "Target": ["Dark Alley 1", "Dark Alley 3", "Dark Alley 4"]
+                }
+            ]
+        },
+        "Dark Alley 3": {
+            "Body": "A mess of graffiti is slathered on the walls.",
+            "Mechanic": ["Message"],
+            "Choices": [
+                {
+                    "Text": "Go left",
+                    "Target": ["Dark Alley 1", "Dark Alley 2", "Dark Alley 4"]
+                },
+                {
+                    "Text": "Go right",
+                    "Target": ["Dark Alley 1", "Dark Alley 2", "Dark Alley 4"]
+                }
+            ]
+        },
+        "Dark Alley 4": {
+            "Body": "Trash litters the floor.",
+            "Mechanic": ["Grab key", "Message"], 
+            "Choices": [
+                {
+                    "Text": "Go left",
+                    "Target": ["Dark Alley 1", "Dark Alley 2", "Dark Alley 3"]
+                },
+                {
+                    "Text": "Go right",
+                    "Target": ["Dark Alley 1", "Dark Alley 2", "Dark Alley 3"]
+                }
+            ]
         }
     }
 }
